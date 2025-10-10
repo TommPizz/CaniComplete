@@ -1,16 +1,16 @@
 
 import { Routes } from '@angular/router';
+import { LoginComponent } from './login/login'; 
 import { CaneList } from './cane-list/cane-list';
 import { NewCane } from './new-cane/new-cane';
 
 export const routes: Routes = [
-  
-  {
+
+   {
     path: 'login',
-    loadComponent: () => import('./login/login').then(m => m.LoginComponent)
+    component: LoginComponent
   },
-
-
+  
   {
     path: 'cani',
     component: CaneList
@@ -30,9 +30,5 @@ export const routes: Routes = [
     path: '',
     redirectTo: '/login',
     pathMatch: 'full'
-  },
-  {
-    path: '**',
-    redirectTo: '/login'
   }
 ];
